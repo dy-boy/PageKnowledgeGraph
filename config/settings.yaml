@@ -1,0 +1,78 @@
+# Web交互路径知识图谱系统 - 配置文件
+
+# Neo4j配置
+neo4j:
+  uri: "bolt://localhost:7687"
+  user: "neo4j"
+  password: "testneo4j"
+  database: "neo4j"
+
+# 爬虫配置
+crawler:
+  headless: false                    # 是否无头模式
+  viewport_width: 1680               # 全高清分辨率
+  viewport_height: 900
+  page_zoom: 1                     # 页面缩放比例 (1.0=不缩放)
+  timeout: 30                        # 页面加载超时(秒)
+  wait_after_action: 2               # 操作后等待时间(秒)
+  max_links_per_page: 100            # 每页最大链接数
+  enable_modal_detection: true       # 启用弹窗检测
+  modal_wait_timeout: 60             # 弹窗等待用户操作超时(秒)
+  fixed_captcha: "000000"            # 固定验证码
+
+# 探索策略
+exploration:
+  strategy: "dfs"                    # 深度优先搜索
+  max_depth: null                    # 无深度限制
+  enable_loop_detection: true        # 启用循环检测
+  enable_backtracking: true          # 启用回溯
+  loop_threshold: 2                  # 循环阈值(访问次数)
+
+# 大模型配置(可选)
+llm:
+  enabled: false                     # 是否启用大模型
+  provider: "qwen"                   # qwen 或 glm
+
+  qwen:
+    api_key: "sk-dc3c24db09fe4fd383c0a198dda84e0e"
+    model_name: "qwen-plus"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    temperature: 0.1
+    max_tokens: 2000
+
+  glm:
+    api_key: "74eccad6f7bc4891ac8af51afcbb848c.wYnRDzJ7iVZf9edc"
+    model_name: "glm-4"
+    base_url: "https://open.bigmodel.cn/api/paas/v4"
+    temperature: 0.1
+    max_tokens: 2000
+
+# LLM视觉分析配置 (用于智能检测可交互元素)
+llm_vision:
+  enabled: true                      # 是否启用视觉分析 (推荐开启!)
+  provider: "qwen_vl"                # 视觉模型提供商
+
+  qwen_vl:
+    api_key: "sk-dc3c24db09fe4fd383c0a198dda84e0e"
+    model_name: "qwen-vl-plus"       # qwen-vl-plus 或 qwen-vl-max
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    temperature: 0.3
+    timeout: 60                      # API超时时间(秒)
+
+  # 视觉分析选项
+  options:
+    enable_product_detection: true   # 启用产品名称检测
+    enable_menu_detection: true      # 启用菜单检测
+    min_priority: 5                  # 最低优先级阈值 (1-10)
+    max_elements_per_page: 20        # 每页最多分析的元素数
+
+# 日志配置
+logging:
+  level: "INFO"                      # DEBUG, INFO, WARNING, ERROR
+  file: "logs/crawler.log"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+
+# 输出配置
+output:
+  data_dir: "data"
+  export_format: "cypher"            # cypher, json

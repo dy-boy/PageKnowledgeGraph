@@ -1,0 +1,50 @@
+{
+  "mssp_platform": {
+    "platform_name": "MSSP安全托管平台",
+    "login_url": "https://230soar.sangfor.com.cn/",
+    "credentials": {
+      "username": "root@sangfor.com",
+      "password": "Sangfor123"
+    },
+    "selectors": {
+      "username": "input[type='text'], input[name='username']",
+      "password": "input[type='password']",
+      "submit": "button[type='submit'], button:has-text('立即登录')"
+    },
+    "captcha": {
+      "enabled": true,
+      "two_step_login": true,
+      "get_code_button": "button:has-text('获取验证码')",
+      "input_selector": "input[placeholder*='验证码']",
+      "fixed_value": "000000",
+      "final_submit_button": "button[type='submit'], button:has-text('登录')"
+    },
+    "success_check": {
+      "type": "url",
+      "indicator": "/index.html"
+    },
+    "wait_after_login": 8
+  },
+
+  "sauce_demo": {
+    "platform_name": "SauceDemo测试网站",
+    "login_url": "https://www.saucedemo.com/inventory.html",
+    "credentials": {
+      "username": "standard_user",
+      "password": "secret_sauce"
+    },
+    "selectors": {
+      "username": "#user-name",
+      "password": "#password",
+      "submit": "#login-button"
+    },
+    "captcha": {
+      "enabled": false
+    },
+    "success_check": {
+      "type": "url",
+      "indicator": "/inventory.html"
+    },
+    "wait_after_login": 2
+  }
+}

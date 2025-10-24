@@ -1,0 +1,26 @@
+# Web交互路径知识图谱系统 - 依赖包
+
+# 浏览器自动化
+playwright==1.40.0
+
+# 图数据库客户端
+neo4j==5.14.1
+
+# 日志工具
+loguru==0.7.2
+
+# 配置文件解析
+pyyaml==6.0.1
+
+# 异步IO
+asyncio==3.4.3
+
+# HTTP请求 (用于LLM API调用)
+requests==2.31.0
+
+# 安装说明:
+# 1. 安装Python依赖: pip install -r requirements.txt
+# 2. 安装Playwright浏览器: playwright install chromium
+# 3. 启动Neo4j数据库 (Docker):
+#    docker run -d --name neo4j -p 7474:7474 -p 7687:7687 \
+#      -e NEO4J_AUTH=neo4j/testneo4j neo4j:latest

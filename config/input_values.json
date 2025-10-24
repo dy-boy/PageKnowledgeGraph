@@ -1,0 +1,112 @@
+{
+  "comment": "输入框自动填充配置 - 根据输入框文本/placeholder匹配填充值",
+
+  "global_rules": {
+    "comment": "全局规则 - 适用于所有平台",
+    "rules": [
+      {
+        "match_keywords": ["搜索", "search", "关键词", "keyword"],
+        "input_value": "测试搜索",
+        "description": "搜索框默认输入"
+      },
+      {
+        "match_keywords": ["用户名", "username", "账号", "account"],
+        "input_value": "test_user",
+        "description": "用户名默认输入"
+      },
+      {
+        "match_keywords": ["密码", "password", "pwd"],
+        "input_value": "test123456",
+        "description": "密码默认输入"
+      },
+      {
+        "match_keywords": ["邮箱", "email", "mail"],
+        "input_value": "test@example.com",
+        "description": "邮箱默认输入"
+      },
+      {
+        "match_keywords": ["手机", "phone", "mobile", "电话"],
+        "input_value": "13800138000",
+        "description": "手机号默认输入"
+      },
+      {
+        "match_keywords": ["姓名", "name", "真实姓名"],
+        "input_value": "测试用户",
+        "description": "姓名默认输入"
+      },
+      {
+        "match_keywords": ["地址", "address"],
+        "input_value": "北京市朝阳区测试路123号",
+        "description": "地址默认输入"
+      },
+      {
+        "match_keywords": ["备注", "remark", "说明", "description"],
+        "input_value": "自动化测试备注",
+        "description": "备注默认输入"
+      },
+      {
+        "match_keywords": ["数量", "quantity", "amount"],
+        "input_value": "1",
+        "description": "数量默认输入"
+      },
+      {
+        "match_keywords": ["价格", "price"],
+        "input_value": "100",
+        "description": "价格默认输入"
+      }
+    ]
+  },
+
+  "platform_specific": {
+    "comment": "平台特定规则 - 覆盖全局规则",
+
+    "sauce_demo": {
+      "rules": [
+        {
+          "match_keywords": ["username", "用户名"],
+          "input_value": "standard_user",
+          "description": "SauceDemo用户名"
+        },
+        {
+          "match_keywords": ["password", "密码"],
+          "input_value": "secret_sauce",
+          "description": "SauceDemo密码"
+        }
+      ]
+    },
+
+    "mssp_platform": {
+      "rules": [
+        {
+          "match_keywords": ["用户名", "账号"],
+          "input_value": "admin",
+          "description": "MSSP管理员账号"
+        },
+        {
+          "match_keywords": ["密码"],
+          "input_value": "admin123",
+          "description": "MSSP管理员密码"
+        },
+        {
+          "match_keywords": ["验证码"],
+          "input_value": "000000",
+          "description": "MSSP固定验证码"
+        }
+      ]
+    }
+  },
+
+  "options": {
+    "enable_auto_fill": true,
+    "comment": "是否启用自动填充",
+
+    "fill_mode": "matched_only",
+    "comment": "填充模式: matched_only(仅匹配的输入框) | all_inputs(所有输入框)",
+
+    "skip_filled_inputs": true,
+    "comment": "跳过已有值的输入框",
+
+    "wait_after_fill": 500,
+    "comment": "输入后等待时间(毫秒)"
+  }
+}

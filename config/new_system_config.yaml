@@ -1,0 +1,222 @@
+# 新一代页面知识图谱采集系统配置文件
+
+# Neo4j数据库配置
+neo4j:
+  uri: "bolt://localhost:7687"
+  user: "neo4j"
+  password: "password"
+  database: "page_graphs"
+
+# Playwright浏览器配置
+playwright:
+  headless: false  # 是否无头模式
+  timeout: 30000  # 超时时间(毫秒)
+  viewport:
+    width: 1280
+    height: 720
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+
+# 会话管理配置
+session:
+  max_concurrent_sessions: 5
+  session_timeout: 3600  # 秒
+  enable_auto_cleanup: true
+  cleanup_interval: 300  # 秒
+
+# 页面去重配置
+page_deduplication:
+  max_depth: 5
+  max_pages: 100
+  max_path_length: 20
+  fingerprint_type: "hash_summary"  # url_only, title_content, dom_structure, hash_summary, full_content
+  duplicate_threshold: 0.95
+  backtrack_on_cycle: true
+  backtrack_on_dead_end: true
+  enable_performance_monitoring: true
+  fingerprint_cache_size: 1000
+  bfs_mode: true
+
+# 动态监控配置
+dynamic_monitor:
+  enabled: true
+  mutation_observer: true
+  intersection_observer: true
+  custom_events: true
+  monitoring_interval: 2  # 秒
+  max_records_per_session: 10000
+  element_monitor_limit: 500
+  include_dom_changes: true
+  include_style_changes: true
+  include_input_changes: true
+  lazy_load_threshold: 0.1
+  performance_monitoring: true
+
+# 手动干预配置
+manual_intervention:
+  default_mode: "hybrid"  # fully_automatic, semi_automatic, manual_only, hybrid
+  enable_automatic_resolution: true
+  max_pending_requests: 10
+  intervention_timeout: 120  # 秒
+  max_retry_attempts: 3
+  retry_delay: 5
+  enable_performance_monitoring: true
+  log_all_operations: true
+  log_interventions: true
+  save_history: true
+
+# Iframe处理配置
+iframe_handler:
+  enable_auto_detection: true
+  enable_dynamic_loading: true
+  enable_interaction_mapping: true
+  max_iframes_per_page: 50
+  max_element_mappings: 1000
+  iframe_load_timeout: 30000  # 毫秒
+  element_detection_timeout: 10000  # 毫秒
+  enable_performance_monitoring: true
+  cache_iframes: true
+  log_all_operations: true
+
+# 重试机制配置
+retry:
+  max_attempts: 3
+  base_delay: 1.0
+  max_delay: 30.0
+  strategy: "exponential_backoff"  # fixed_delay, exponential_backoff, linear_backoff, fibonacci_backoff, random_delay, immediate_retry
+  jitter: true
+  timeout: 30.0
+  retry_on_errors:  # 要重试的错误类型
+    - "timeout"
+    - "element_not_found"
+    - "network_error"
+    - "content_load_error"
+
+# 分阶段采集配置
+phase_collection:
+  phases:
+    static_analysis:
+      enabled: true
+      timeout: 30.0  # 秒
+      max_elements: 1000
+      element_selectors:
+        - "h1, h2, h3, h4, h5, h6"
+        - "p, span, div"
+        - "button, input, select, textarea"
+        - "a, img, video, audio"
+        - "iframe, form, table"
+      priorities:
+        - "interactive"
+        - "button"
+        - "link"
+        - "input"
+        - "heading"
+        - "text"
+        - "image"
+        - "other"
+      filters:
+        visibility: "visible"  # visible, invisible, all
+        interactive: true  # true, false, all
+        element_types:  # 允许的元素类型
+          - "text"
+          - "button"
+          - "input"
+          - "link"
+          - "heading"
+          - "image"
+          - "container"
+
+    interactive_exploration:
+      enabled: true
+      timeout: 60.0  # 秒
+      max_elements: 500
+      interaction_selectors:
+        - "button"
+        - "input[type='text'], input[type='email'], input[type='password']"
+        - "input[type='submit'], input[type='button']"
+        - "a[href]"
+        - "[role='button']"
+        - "[role='link']"
+        - "[role='menuitem']"
+        - ".btn, .button, .clickable"
+      interaction_types:
+        - "click"
+        - "hover"
+        - "focus"
+        - "input"
+        - "select"
+      wait_between_actions: 2  # 秒
+
+    dynamic_monitoring:
+      enabled: true
+      timeout: 120.0  # 秒
+      monitoring_types:
+        - "mutations"
+        - "visibility"
+        - "custom_events"
+      custom_event_types:
+        - "click"
+        - "input"
+        - "change"
+        - "load"
+        - "error"
+
+# 平台配置 (方便快速调用)
+platforms:
+  sauce_demo:
+    url: "https://www.saucedemo.com"
+    description: "Sauce Demo测试网站"
+  github:
+    url: "https://github.com"
+    description: "GitHub代码托管平台"
+  stackoverflow:
+    url: "https://stackoverflow.com"
+    description: "Stack Overflow技术问答社区"
+  wikipedia:
+    url: "https://zh.wikipedia.org"
+    description: "维基百科"
+  example:
+    url: "https://example.com"
+    description: "示例网站"
+
+# 输出配置
+output:
+  report_dir: "reports"
+  format: "json"  # json, csv, markdown
+  include_screenshots: true
+  include_html: true
+  include_console_logs: true
+  max_report_size: 100  # MB
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/page_graph_builder.log"
+  max_file_size: 10  # MB
+  backup_count: 5
+
+# 性能配置
+performance:
+  enable_monitoring: true
+  memory_limit: 512  # MB
+  cpu_limit: 80  # 百分比
+  disk_space_limit: 1000  # MB
+  cleanup_old_data: true
+  data_retention_days: 30
+
+# 安全配置
+security:
+  enable_https: true
+  verify_ssl: true
+  proxy: null  # "http://proxy.example.com:8080"
+  user_agent_rotation: false
+  request_delay: 1  # 秒
+  respect_robots_txt: true
+
+# 调试配置
+debug:
+  enable_debug_mode: false
+  save_debug_files: false
+  debug_file_dir: "debug"
+  max_debug_files: 100
+  trace_execution: false
